@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Car Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="landing-screen" id="landingScreen">
+        <button class="landing-card" id="landingCard" type="button" aria-label="Enter website">
+            <div class="landing-logo"></div>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>BMW</h1>
+                <p>Premium Automobiles</p>
+            </div>
+        </header>
+
+        <!-- Search Box -->
+        <div class="search-section">
+            <input 
+                type="text" 
+                id="searchBox" 
+                class="search-box" 
+                placeholder="Search BMW Series (e.g., 3 Series, X5, M5)..."
+            >
+        </div>
+
+        <div class="main-content">
+            <!-- BMW Models List -->
+            <aside class="models-list">
+                <h2>BMW Series</h2>
+                <ul id="modelsList" class="models">
+                    <!-- Models will be populated by JavaScript -->
+                </ul>
+            </aside>
+
+            <!-- Car Details -->
+            <main class="car-details">
+                <div id="detailsContent" class="details-content">
+                    <div class="welcome-message">
+                        <p>Select a BMW model to view details</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

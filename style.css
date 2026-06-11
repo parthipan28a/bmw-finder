@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        linear-gradient(135deg, rgba(26,26,26,0.75) 0%, rgba(13,13,13,0.75) 100%),
+        url("https://www.pixelstalk.net/wp-content/uploads/2016/10/BMW-Logo-Wallpaper-Free-Download.jpg") center/cover no-repeat fixed;
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+}
+
+.landing-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.65)),
+        url("https://www.pixelstalk.net/wp-content/uploads/2016/10/BMW-Logo-Wallpaper-Free-Download.jpg") center/cover no-repeat;
+    z-index: 9999;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    opacity: 0;
+    animation: screenReveal 0.8s ease forwards;
+}
+
+.landing-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.landing-card {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(255,255,255,0.25);
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    opacity: 0;
+    transform: scale(0.75);
+    animation: cardPop 0.7s ease-out 0.2s forwards;
+    background-image: url("https://www.pixelstalk.net/wp-content/uploads/2016/10/BMW-Logo-Wallpaper-Free-Download.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.landing-card:hover {
+    transform: scale(1.05);
+    background-color: rgba(0, 0, 0, 0.45);
+    border-color: rgba(255,255,255,0.5);
+}
+
+@keyframes screenReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logoGlow {
+    from {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25), 0 0 0 0 rgba(0, 180, 255, 0.2);
+    }
+    to {
+        box-shadow: 0 28px 60px rgba(0,0,0,0.35), 0 0 50px 8px rgba(0, 180, 255, 0.18);
+    }
+}
+
+.landing-card {
+    animation: cardPop 0.7s ease-out 0.2s forwards;
+}
+
+.landing-card::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0,180,255,0.25), transparent 55%);
+    opacity: 0;
+    animation: pulseGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.2;
+        transform: scale(0.95);
+    }
+}
+
+/* BMW Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(0, 104, 183, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 104, 183, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 40px 0;
+    border-bottom: 3px solid #0068b7;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #0068b7;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(0, 104, 183, 0.5);
+}
+
+.logo p {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+/* Search Section */
+.search-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 600px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    border: 2px solid #0068b7;
+    border-radius: 50px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-box::placeholder {
+    color: #888;
+}
+
+.search-box:focus {
+    background-color: rgba(0, 104, 183, 0.2);
+    box-shadow: 0 0 20px rgba(0, 104, 183, 0.5);
+    border-color: #0068b7;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+    min-height: 600px;
+}
+
+/* Models List */
+.models-list {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #0068b7;
+    border-radius: 10px;
+    padding: 20px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.models-list h2 {
+    color: #0068b7;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-bottom: 2px solid #0068b7;
+    padding-bottom: 10px;
+}
+
+.models {
+    list-style: none;
+}
+
+.models li {
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: rgba(0, 104, 183, 0.1);
+    border-left: 4px solid #0068b7;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #ddd;
+}
+
+.models li:hover {
+    background: rgba(0, 104, 183, 0.3);
+    transform: translateX(5px);
+}
+
+.models li.active {
+    background: #0068b7;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Car Details */
+.car-details {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #0068b7;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.details-content {
+    min-height: 500px;
+}
+
+.welcome-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 1.5rem;
+    color: #888;
+    text-align: center;
+}
+
+/* Car Info */
+.car-info {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.car-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #0068b7;
+}
+
+.car-title {
+    font-size: 2.5rem;
+    color: #0068b7;
+    margin-bottom: 10px;
+}
+
+.car-year {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.car-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+.car-specs {
+    background: rgba(0, 104, 183, 0.1);
+    border-left: 4px solid #0068b7;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.car-specs h3 {
+    color: #0068b7;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.spec-item {
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    border-left: 3px solid #0068b7;
+}
+
+.spec-label {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.spec-value {
+    font-size: 1.1rem;
+    color: #0068b7;
+    font-weight: bold;
+}
+
+/* Scrollbar Styling */
+.models-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.models-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.models-list::-webkit-scrollbar-thumb {
+    background: #0068b7;
+    border-radius: 10px;
+}
+
+.models-list::-webkit-scrollbar-thumb:hover {
+    background: #0050a0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .models-list {
+        max-height: 300px;
+    }
+
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+
+    .car-title {
+        font-size: 1.8rem;
+    }
+
+    .specs-grid {
+        grid-template-columns: 1fr;
+    }
+}
